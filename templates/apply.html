@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Apply for {{ sector_name }}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+<h1>Apply for {{ sector_name }} Role</h1>
+<form method="post" action="">
+  <label>Name:</label><br>
+  <input type="text" name="name" required><br><br>
+  
+  <label>Experience (years):</label><br>
+  <input type="number" name="experience" min="1" max="20" required><br><br>
+
+  <label>Skills (select multiple):</label><br>
+  <select name="skills" multiple size="8" required>
+    {% for skill in skills %}
+      <option value="{{ skill }}">{{ skill | capitalize }}</option>
+    {% endfor %}
+  </select><br>
+  <small>Hold Ctrl (Cmd on Mac) to select multiple skills</small><br><br>
+
+  <button type="submit">Submit</button>
+</form>
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    <ul class="flashes">
+      {% for message in messages %}
+        <li>{{ message }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+{% endwith %}
+<p><a href="{{ url_for('index') }}">Back to Sector Selection</a></p>
+</div>
+</body>
+</html>

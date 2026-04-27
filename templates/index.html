@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Select Job Sector</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+<h1>Welcome to Job Application Portal</h1>
+<p>Select a sector to apply:</p>
+<form method="post" action="/">
+  <select name="sector" required>
+    <option value="" disabled selected>Select sector</option>
+    <option value="frontend">Frontend Developer</option>
+    <option value="backend">Backend Developer</option>
+    <option value="database">Database Admin</option>
+    <option value="api">API Developer</option>
+    <option value="fullstack">Full Stack</option>
+    <option value="programming">Programming</option>
+  </select>
+  <br><br>
+  <button type="submit">Proceed</button>
+</form>
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    <ul class="flashes">
+      {% for message in messages %}
+        <li>{{ message }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+{% endwith %}
+</div>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Application Result</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<style>
+  body { text-align: center; padding: 40px; font-family: Arial, sans-serif; }
+  .happy { color: green; font-size: 2em; }
+  .sad { color: #c0392b; font-size: 2em; }
+  .message-box { margin: 30px auto; max-width: 600px; }
+</style>
+<!-- Confetti animation -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+<script>
+  window.onload = function() {
+    {% if data.eligible %}
+      confetti({
+        particleCount: 150,
+        spread: 80,
+        origin: { y: 0.6 }
+      });
+    {% endif %}
+  }
+</script>
+</head>
+<body>
+  {% if data.eligible %}
+    <h1 class="happy">🎉 Congratulations {{ data.name }}! 🎉</h1>
+    <div class="message-box">
+      <p>You are eligible for the <strong>{{ data.sector }}</strong> job.</p>
+      <p>Your skill match percentage is {{ data.match_percentage | round(2) }}%.</p>
+      <img src="{{ url_for('static', filename='celebration.gif') }}" alt="Celebration" width="300" />
+    </div>
+  {% else %}
+    <h1 class="sad">We're Sorry, {{ data.name }}</h1>
+    <div class="message-box">
+      <p>You are not eligible for the <strong>{{ data.sector }}</strong> job at this time.</p>
+      <p>Your skill match percentage is only {{ data.match_percentage | round(2) }}%.</p>
+      <p>Please keep improving your skills and try again!</p>
+      <img src="{{ url_for('static', filename='encourage.png') }}" alt="Encouragement" width="300" />
+    </div>
+  {% endif %}
+  <a href="{{ url_for('index') }}">Back to Sector Selection</a>
+</body>
+</html>
